@@ -1,0 +1,7 @@
+{
+  "name": "AI HEALTH ASSISTANT",
+  "description": "AI-powered clinical decision support and monthly health checkup system with lab report OCR, LOINC/ICD-11 extraction, and bilingual (Bengali/English) support.",
+  "requestFramePermissions": ["microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+

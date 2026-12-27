@@ -1,0 +1,392 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Permanent patient profile and clinical preferences isolated to the authenticated owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Patient full name.",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified account email address.",
+          "maxLength": 180
+        },
+        "age": {
+          "type": "number",
+          "description": "Patient age in years (1 to 120)."
+        },
+        "gender": {
+          "type": "string",
+          "description": "Patient gender.",
+          "enum": ["Male", "Female", "Other"],
+          "maxLength": 16
+        },
+        "bloodGroup": {
+          "type": "string",
+          "description": "ABO/Rh blood group.",
+          "maxLength": 12
+        },
+        "emergencyContact": {
+          "type": "string",
+          "description": "Emergency contact phone number.",
+          "maxLength": 40
+        },
+        "preExistingConditions": {
+          "type": "string",
+          "description": "Chronic conditions such as Diabetes or Hypertension.",
+          "maxLength": 500
+        },
+        "pregnancyLmpDate": {
+          "type": "string",
+          "description": "Last Menstrual Period date in YYYY-MM-DD format if applicable.",
+          "maxLength": 20
+        },
+        "location": {
+          "type": "string",
+          "description": "Preferred city or district for nearby doctor search.",
+          "maxLength": 140
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "email",
+        "age",
+        "gender",
+        "bloodGroup",
+        "emergencyContact",
+        "preExistingConditions",
+        "pregnancyLmpDate",
+        "location",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MonthlyCheckup": {
+      "title": "MonthlyCheckup",
+      "description": "Monthly vital signs, BMI, Wellness Score, and extracted lab biomarker summary.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "monthYear": {
+          "type": "string",
+          "description": "Checkup month in YYYY-MM format.",
+          "maxLength": 16,
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        "systolic": {
+          "type": "number",
+          "description": "Systolic blood pressure (mmHg)."
+        },
+        "diastolic": {
+          "type": "number",
+          "description": "Diastolic blood pressure (mmHg)."
+        },
+        "fastingSugarMmol": {
+          "type": "number",
+          "description": "Fasting blood glucose in mmol/L."
+        },
+        "weightKg": {
+          "type": "number",
+          "description": "Body weight in kg."
+        },
+        "heightCm": {
+          "type": "number",
+          "description": "Height in cm."
+        },
+        "bmi": {
+          "type": "number",
+          "description": "Calculated BMI."
+        },
+        "heartRate": {
+          "type": "number",
+          "description": "Resting heart rate in bpm."
+        },
+        "spo2": {
+          "type": "number",
+          "description": "Blood oxygen saturation percentage."
+        },
+        "healthScore": {
+          "type": "number",
+          "description": "Computed wellness score (1 to 100)."
+        },
+        "biomarkers": {
+          "type": "array",
+          "description": "Extracted lab biomarker maps (max 30 items)."
+        },
+        "aiSummary": {
+          "type": "string",
+          "description": "AI longitudinal clinical summary.",
+          "maxLength": 2000
+        },
+        "aiHighlights": {
+          "type": "array",
+          "description": "Positive progress highlights (max 12 items)."
+        },
+        "aiWarnings": {
+          "type": "array",
+          "description": "Warning trend notes (max 12 items)."
+        },
+        "aiActions": {
+          "type": "array",
+          "description": "Recommended follow-up actions (max 12 items)."
+        },
+        "trendDirection": {
+          "type": "string",
+          "description": "Trend status (IMPROVING, STABLE, WARNING).",
+          "maxLength": 32
+        },
+        "clientCreatedAt": {
+          "type": "string",
+          "description": "ISO timestamp string for display ordering.",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "monthYear",
+        "systolic",
+        "diastolic",
+        "fastingSugarMmol",
+        "weightKg",
+        "heightCm",
+        "bmi",
+        "heartRate",
+        "spo2",
+        "healthScore",
+        "biomarkers",
+        "aiSummary",
+        "aiHighlights",
+        "aiWarnings",
+        "aiActions",
+        "trendDirection",
+        "clientCreatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DiagnosisRecord": {
+      "title": "DiagnosisRecord",
+      "description": "Saved AI triage report from Anatomical Mapper, Hospital Departments, or Maternal Care.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sourceType": {
+          "type": "string",
+          "description": "Source module identifier.",
+          "enum": ["anatomical", "department", "maternal"],
+          "maxLength": 24
+        },
+        "title": {
+          "type": "string",
+          "description": "Primary condition or assessment title.",
+          "maxLength": 240
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Zone, hospital department, or pregnancy week label.",
+          "maxLength": 240
+        },
+        "triageTier": {
+          "type": "string",
+          "description": "Urgency or triage tier code.",
+          "maxLength": 40
+        },
+        "triageTitle": {
+          "type": "string",
+          "description": "Human-readable triage headline.",
+          "maxLength": 180
+        },
+        "score": {
+          "type": "number",
+          "description": "Wellness/triage severity score (0 to 100)."
+        },
+        "symptomsSummary": {
+          "type": "string",
+          "description": "Summary of reported symptoms.",
+          "maxLength": 1000
+        },
+        "icd11Codes": {
+          "type": "array",
+          "description": "Matched ICD-11 codes (max 10 items)."
+        },
+        "recommendedSpecialist": {
+          "type": "string",
+          "description": "Recommended specialist or department.",
+          "maxLength": 160
+        },
+        "clinicalSummary": {
+          "type": "string",
+          "description": "Concise clinical findings.",
+          "maxLength": 2500
+        },
+        "recommendedTests": {
+          "type": "array",
+          "description": "Recommended diagnostic tests (max 15 items)."
+        },
+        "createdAtLabel": {
+          "type": "string",
+          "description": "Formatted display date.",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "sourceType",
+        "title",
+        "subtitle",
+        "triageTier",
+        "triageTitle",
+        "score",
+        "symptomsSummary",
+        "icd11Codes",
+        "recommendedSpecialist",
+        "clinicalSummary",
+        "recommendedTests",
+        "createdAtLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PregnancyLog": {
+      "title": "PregnancyLog",
+      "description": "Maternal health tracking state including LMP, fetal kick counter logs, delivery bag, and ANC checklists.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lmpDate": {
+          "type": "string",
+          "description": "Last Menstrual Period date (YYYY-MM-DD).",
+          "maxLength": 20
+        },
+        "kickCount": {
+          "type": "number",
+          "description": "Current session fetal kick count."
+        },
+        "kickTimestamps": {
+          "type": "array",
+          "description": "Recent tap timestamps in current session (max 50)."
+        },
+        "kickHistory": {
+          "type": "array",
+          "description": "Saved fetal kick session summaries (max 50)."
+        },
+        "bagChecked": {
+          "type": "array",
+          "description": "Checked Hospital Delivery Bag item IDs (max 30)."
+        },
+        "ancChecked": {
+          "type": "array",
+          "description": "Checked ANC schedule item IDs (max 20)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "lmpDate",
+        "kickCount",
+        "kickTimestamps",
+        "kickHistory",
+        "bagChecked",
+        "ancChecked",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user health profile document keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/monthly_checkups/{checkupId}": {
+      "schema": {
+        "$ref": "#/entities/MonthlyCheckup"
+      },
+      "description": "User's monthly vital checkups, Wellness Scores, and lab biomarker summaries."
+    },
+    "/users/{userId}/diagnosis_history/{diagnosisId}": {
+      "schema": {
+        "$ref": "#/entities/DiagnosisRecord"
+      },
+      "description": "User's saved AI triage and specialty diagnostic reports."
+    },
+    "/users/{userId}/pregnancy_logs/{logId}": {
+      "schema": {
+        "$ref": "#/entities/PregnancyLog"
+      },
+      "description": "User's maternal pregnancy week, fetal kick counter, and delivery checklist logs."
+    }
+  }
+}
